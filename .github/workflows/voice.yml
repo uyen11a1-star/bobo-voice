@@ -1,0 +1,26 @@
+name: gen-voice
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: Ten giong
+        default: "Mỹ Duyên"
+  push:
+    paths: [script.txt]
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install vieneu
+      - run: python gen.py
+        env:
+          VOICE: ${{ github.event.inputs.voice || 'Mỹ Duyên' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice
+          path: out/
