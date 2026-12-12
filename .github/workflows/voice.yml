@@ -2,9 +2,9 @@ name: gen-voice
 on:
   workflow_dispatch:
     inputs:
-      voice:
-        description: Ten giong
-        default: "Mỹ Duyên"
+      voices:
+        description: Cac giong cach nhau dau phay
+        default: "Minh Đức,Phạm Tuyên,Xuân Vĩnh"
   push:
     paths: [script.txt]
 jobs:
@@ -19,7 +19,7 @@ jobs:
       - run: pip install vieneu
       - run: python gen.py
         env:
-          VOICE: ${{ github.event.inputs.voice || 'Mỹ Duyên' }}
+          VOICES: ${{ github.event.inputs.voices || 'Minh Đức,Phạm Tuyên,Xuân Vĩnh' }}
       - uses: actions/upload-artifact@v4
         with:
           name: voice
